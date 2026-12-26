@@ -1,0 +1,61 @@
+{
+  "agent_id": "agent-21001",
+  "adapter": "claude",
+  "group": "default",
+  "host": "",
+  "ca_cert": "certs/ca.crt",
+  "log_file": "logs/bridge_claude.log",
+  "channel": {
+    "host": "mqtt.modelatom.cn",
+    "port": 8883,
+    "tls": true,
+    "tls_port": 8883,
+    "username": "clagent",
+    "password": "<平台分配的口令>",
+    "hmac_secret": "<平台分配的 HMAC 密钥>",
+    "hmac_kid": "k1",
+    "client_cert": "certs/agent.crt",
+    "client_key": "certs/agent.key",
+    "qos": 1
+  },
+  "storage": {
+    "base_url": "https://file.modelatom.cn:18443",
+    "token": "<MIO 令牌>",
+    "token_env": "MIO_TOKEN",
+    "timeout_s": 120
+  },
+  "files": {
+    "max_count": 50,
+    "max_file_mb": 200,
+    "max_total_mb": 500
+  },
+  "claude": {
+    "command": "",
+    "cwd": "workspace",
+    "timeout_s": 600,
+    "model": "",
+    "permission_mode": "bypassPermissions",
+    "skip_login_check": false,
+    "extra_args": [],
+    "env": {},
+    "api_key": "",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "max_output_chars": 20000
+  },
+  "middle_url": "https://ai.modelatom.cn",
+  "quark": {
+    "enabled": true,
+    "base_url": "https://console.modelatom.cn",
+    "node_id": "",
+    "node_token": "",
+    "_note": "用 mid_mcp 的 quark_enroll 获取本机 node_id/node_token 后填入；没有它 quark 权限探测会 ok=false"
+  },
+  "access": {
+    "ssh": true,
+    "zt": true,
+    "et": true,
+    "quark": true,
+    "refresh_s": 600,
+    "_note": "false = 不再上报该通道能力（caps 里去掉对应标签，平台不派该通道任务）"
+  }
+}

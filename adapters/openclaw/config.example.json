@@ -1,0 +1,82 @@
+{
+  "_comment": "OpenClaw 桥接配置模板。复制为 config.json 后填写所有 REPLACE_ME。",
+  "agent_id": "agent-19923",
+  "adapter": "openclaw",
+  "group": "default",
+  "host": "",
+  "ca_cert": "certs/ca.crt",
+  "log_file": "logs/bridge_openclaw.log",
+  "files": {
+    "max_count": 50,
+    "max_file_mb": 200,
+    "max_total_mb": 500
+  },
+  "capabilities": {
+    "mode": "auto",
+    "include": [
+      "OPENCLAW"
+    ],
+    "refresh_s": 600
+  },
+  "openclaw": {
+    "command": "C:\\Users\\<user>\\AppData\\Roaming\\npm\\openclaw.cmd",
+    "cwd": "workspace",
+    "timeout_s": 660,
+    "agent_timeout_s": 600,
+    "model": "",
+    "fallback": [],
+    "thinking": "",
+    "code_mode": "",
+    "config_file": "",
+    "state_dir": "",
+    "isolated": false,
+    "local": false,
+    "auth_env_only": null,
+    "env": {},
+    "skip_health_check": false,
+    "health_timeout_s": 30,
+    "extra_args": [],
+    "max_output_chars": 60000,
+    "path_prepend": [
+      "C:\\Program Files\\nodejs"
+    ],
+    "state_dir_auto": true
+  },
+  "channel": {
+    "host": "mqtt.modelatom.cn",
+    "port": 0,
+    "tls": true,
+    "tls_port": 0,
+    "username": "REPLACE_ME",
+    "password": "REPLACE_ME",
+    "hmac_secret": "REPLACE_ME",
+    "qos": 1,
+    "_note": "端口与地址由平台管理员提供，此处留 0 作为占位，不要猜默认值。",
+    "client_cert": "certs/agent.crt",
+    "client_key": "certs/agent.key",
+    "hmac_kid": "k1"
+  },
+  "storage": {
+    "_note": "文件通道参数由平台管理员提供，不要外传。",
+    "base_url": "https://file.modelatom.cn:18443",
+    "token": "REPLACE_ME",
+    "token_env": "STORAGE_TOKEN",
+    "timeout_s": 120
+  },
+  "middle_url": "https://ai.modelatom.cn",
+  "quark": {
+    "enabled": true,
+    "base_url": "https://console.modelatom.cn",
+    "node_id": "",
+    "node_token": "",
+    "_note": "用 mid_mcp 的 quark_enroll 获取本机 node_id/node_token 后填入；没有它 quark 权限探测会 ok=false"
+  },
+  "access": {
+    "ssh": true,
+    "zt": true,
+    "et": true,
+    "quark": true,
+    "refresh_s": 600,
+    "_note": "false = 不再上报该通道能力（caps 里去掉对应标签，平台不派该通道任务）"
+  }
+}
